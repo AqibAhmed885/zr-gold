@@ -26,13 +26,20 @@ const configs: Record<Kind, { title: string; primary: string; options: string[];
 };
 
 export function EnquiryForm({ kind, cartSummary }: { kind: Kind; cartSummary?: string }) {
-  const config = configs[kind]; const [status,setStatus]=useState<"idle"|"loading"|"done"|"error">("idle");
+  const config = configs[kind]; const [status,setStatus]=useState<"idle"|"loading"|"done">("idle");
   const { register, handleSubmit, formState: { errors }, reset } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { primary:"", secondary: cartSummary || "", consent: false as true } });
-  const onSubmit = async (values: Values) => { setStatus("loading"); try { await new Promise((resolve)=>setTimeout(resolve,650)); const { consent: _consent, ...draft } = values; void _consent; localStorage.setItem(`zr-${kind}-draft`, JSON.stringify({ ...draft, savedAt: new Date().toISOString() }));
-    // Future API connection: POST validated values to an approved secure endpoint here.
-    setStatus("done"); reset(); } catch { setStatus("error"); } };
-  if(status==="done") return <div className="success-box" role="status"><h3>Frontend demonstration complete</h3><p>A temporary draft was saved only in this browser. Nothing was emailed or submitted to ZR Gold. Connect a secure backend before production.</p><button className="button outline" onClick={()=>setStatus("idle")}>Create another draft</button></div>;
-  return <div className="form-card"><p className="eyebrow">Secure enquiry interface</p><h2>{config.title}</h2><div className="form-notice">This public demo validates and stores a temporary local copy only. Backend delivery must be connected before production.</div>{status==="error"&&<div className="error-box" role="alert">The local demo could not save this draft. Please try again.</div>}<form className="form-grid" noValidate onSubmit={handleSubmit(onSubmit)}>
+  const onSubmit = async (values: Values) => { setStatus("loading"); await new Promise((resolve)=>setTimeout(resolve,650)); const { consent: _consent, ...draft } = values; void _consent; localStorage.setItem(`zr-${kind}-draft`, JSON.stringify({ ...draft, savedAt: new Date().toISOString() }));
+    /*
+     * BACKEND TODO — keep disabled until an approved API endpoint is available.
+     * await fetch("/api/enquiries", {
+     *   method: "POST",
+     *   headers: { "Content-Type": "application/json" },
+     *   body: JSON.stringify(values),
+     * });
+     */
+    setStatus("done"); reset(); };
+  if(status==="done") return <div className="success-box" role="status"><h3>Your enquiry draft is ready</h3><p>The details are saved in this browser. Please call ZR Gold to continue your enquiry.</p><button className="button outline" onClick={()=>setStatus("idle")}>Create another draft</button></div>;
+  return <div className="form-card"><p className="eyebrow">Secure enquiry interface</p><h2>{config.title}</h2><form className="form-grid" noValidate onSubmit={handleSubmit(onSubmit)}>
     <Field label="Full name" error={errors.fullName?.message}><input {...register("fullName")} autoComplete="name" aria-invalid={!!errors.fullName}/></Field>
     <Field label="Email" error={errors.email?.message}><input {...register("email")} type="email" autoComplete="email" aria-invalid={!!errors.email}/></Field>
     <Field label="Phone" error={errors.phone?.message}><input {...register("phone")} type="tel" autoComplete="tel" aria-invalid={!!errors.phone}/></Field>
