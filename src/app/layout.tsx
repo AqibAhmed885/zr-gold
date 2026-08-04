@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url), title: { default: "ZR Gold | Gold, Silver, Jewellery and Refining Services", template: "%s | ZR Gold" },
   description: "Buy, sell and refine gold, silver and jewellery with clear guidance and professional service from ZR Gold in Canada.",
   alternates: { canonical: "/" }, openGraph: { siteName: "ZR Gold", type: "website", locale: "en_CA", images: ["/images/editorial/hero.png"] },
-  twitter: { card: "summary_large_image" }, icons: { icon: "/icon.svg" },
+  twitter: { card: "summary_large_image" }, icons: { icon: "/images/brand/zr-gold-logo.png", apple: "/images/brand/zr-gold-logo.png" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
