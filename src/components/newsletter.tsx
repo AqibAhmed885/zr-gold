@@ -1,0 +1,4 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+export function Newsletter() { const [done,setDone]=useState(false); return <div className="container newsletter"><div className="newsletter-inner"><div><p className="eyebrow">Stay informed</p><h2>Precious-metal notes, without the noise.</h2></div>{done?<div className="success-box">Frontend demonstration complete. Your details were not sent or stored by ZR Gold.</div>:<form className="newsletter-form" onSubmit={(e)=>{e.preventDefault();setDone(true)}}><input required aria-label="First name" placeholder="First name"/><input required type="email" aria-label="Email address" placeholder="Email address"/><button className="button dark">Join list</button><label className="check"><input type="checkbox" required/> I consent to a future newsletter service handling my details under the <Link href="/privacy-policy"><u>Privacy Policy</u></Link>.</label></form>}</div></div> }

@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { Gem } from "lucide-react";
+export default function NotFound(){return <section className="section dark"><div className="container empty-state" style={{background:'#1a1a1a'}}><Gem/><p className="eyebrow" style={{justifyContent:'center'}}>404 · Not found</p><h1 style={{fontSize:'clamp(3rem,8vw,7rem)'}}>This piece isn’t in the collection.</h1><p style={{color:'#aaa'}}>The page may have moved, or the product is no longer part of this demo catalogue.</p><Link className="button gold" href="/shop">Explore the shop</Link> <Link className="button light-outline" href="/">Return home</Link></div></section>}

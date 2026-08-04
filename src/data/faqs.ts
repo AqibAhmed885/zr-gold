@@ -1,0 +1,40 @@
+import type { FAQ } from "@/types/content";
+
+const entries: [string, string, string][] = [
+  ["Buying Gold", "How do I choose between gold jewellery and bullion?", "Jewellery is selected for wear and design, while bullion is typically selected for its metal format and specifications. Consider your purpose, budget and storage needs."],
+  ["Buying Gold", "Can I reserve a product?", "Reservations are not active online. Submit a product enquiry and ZR Gold can confirm the available options."],
+  ["Buying Gold", "Are all products available in store?", "No. Demo listings do not represent live inventory. Availability must be confirmed directly."],
+  ["Selling Gold", "How is gold evaluated?", "An evaluation may consider metal type, purity, weight, condition, non-metal parts, market conditions and refining requirements."],
+  ["Selling Gold", "What affects the value of gold jewellery?", "Purity, net precious-metal weight, condition, construction, resale potential and current market context may all be relevant."],
+  ["Selling Gold", "Do you accept broken jewellery?", "Selected broken jewellery may be considered after inspection. Contact ZR Gold with a description before visiting."],
+  ["Selling Gold", "Can I get an online estimate?", "Online information can support an initial conversation, but final value requires physical inspection, testing and verification."],
+  ["Selling Gold", "Can I submit silver for assessment?", "Selected silver jewellery, bullion and material may be considered. Eligibility is confirmed case by case."],
+  ["Jewellery", "What is gold purity?", "Gold purity indicates the proportion of gold in an alloy. Common jewellery markings include 10K, 14K and 18K."],
+  ["Jewellery", "How should I care for gold jewellery?", "Store pieces separately, avoid harsh chemicals and use gentle cleaning appropriate to the piece and any stones."],
+  ["Jewellery", "Can jewellery be resized?", "Some designs may be suitable for resizing. Suitability and cost require an in-person assessment."],
+  ["Jewellery", "Can I request custom jewellery?", "Yes. The custom jewellery form helps capture initial preferences. Feasibility, cost and timing are confirmed after consultation."],
+  ["Bullion", "What is a bullion premium?", "A premium is the amount above the underlying metal value that may reflect manufacturing, distribution, product demand and business costs."],
+  ["Bullion", "Why do bullion prices change?", "Metal markets, currency movements, product premiums and availability can change, so a final price must be confirmed."],
+  ["Bullion", "What is a troy ounce?", "A troy ounce is a precious-metal unit equal to approximately 31.103 grams."],
+  ["Bullion", "How should bullion be stored?", "Consider a secure, dry location and avoid unnecessary handling. Independent insurance or professional storage advice may be appropriate."],
+  ["Refining", "How does precious-metal testing work?", "Testing methods depend on the item and may include visual review, weighing and suitable non-destructive or material-specific tests."],
+  ["Refining", "What information should I provide for refining?", "Describe the material type, estimated weight and purity, source category and any known contaminants or non-metal components."],
+  ["Refining", "Can individuals submit refining enquiries?", "Yes. Both individual and business enquiries are welcome, subject to material type and quantity."],
+  ["Refining", "Is refining yield guaranteed?", "No. Actual yield depends on composition, testing, contaminants, processing requirements and agreed terms."],
+  ["Product Pricing", "Are website prices live?", "No. Every displayed product price and market figure is sample data until live providers and inventory are connected."],
+  ["Product Pricing", "Are prices shown in Canadian dollars?", "Yes. Demo prices are formatted in CAD."],
+  ["Product Pricing", "Does a product price include tax?", "The cart shows only a sample tax estimate. Applicable tax and the final total must be confirmed directly."],
+  ["Orders", "Can I pay on this website?", "No. The current website accepts order enquiries only and does not process payments."],
+  ["Orders", "What happens after an order enquiry?", "The frontend demo saves a local copy only. A production delivery workflow must be connected before enquiries reach ZR Gold."],
+  ["Orders", "Can I change an enquiry?", "Since this demo does not transmit an enquiry, update your cart and create a new summary. Production procedures remain to be defined."],
+  ["Shipping", "Do you ship within Canada?", "Shipping regions, carriers, costs and insurance arrangements are placeholders pending verified business policy."],
+  ["Shipping", "How are high-value items delivered?", "Delivery, identity checks, signature requirements and insurance must be confirmed in the final shipping policy."],
+  ["Returns", "Can bullion products be returned?", "Bullion may be final sale or subject to special conditions because market prices move. Confirm the applicable terms before ordering."],
+  ["Returns", "What if an item arrives damaged or incorrect?", "Keep all packaging and contact ZR Gold promptly. Final reporting windows and remedies must be established in the reviewed policy."],
+  ["Payments", "Which payment methods are accepted?", "Accepted payment methods have not been verified and are intentionally shown as placeholders."],
+  ["Privacy", "How is form information handled?", "Demo forms may save drafts in your browser only. No backend delivery or business storage is connected."],
+  ["Privacy", "How do I contact ZR Gold?", "Call +1 (647) 745-1507 or use the contact page. The demo form requires a future backend before it can deliver messages."],
+];
+
+export const faqs: FAQ[] = entries.map(([category, question, answer], index) => ({ id: `faq-${index + 1}`, category, question, answer }));
+export const faqCategories = [...new Set(faqs.map((faq) => faq.category))];

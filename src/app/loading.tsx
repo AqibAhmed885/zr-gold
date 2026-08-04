@@ -1,0 +1,1 @@
+export default function Loading(){return <section className="section"><div className="container"><p className="eyebrow">Preparing the collection</p><h1 style={{fontSize:'3.5rem'}}>Loading ZR Gold</h1><div className="loading-grid">{Array.from({length:8},(_,i)=><div className="skeleton" key={i}/>)}</div></div></section>}

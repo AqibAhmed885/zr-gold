@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import Link from "next/link";
+import { categories } from "@/data/categories";
+import { InnerHero, SectionHeading, CategoryCard } from "@/components/content";
+import { ShopClient } from "@/components/shop-client";
+import { FAQAccordion } from "@/components/faq-accordion";
+import { faqs } from "@/data/faqs";
+export function generateStaticParams(){return categories.filter(c=>c.group==="jewellery").map(c=>({category:c.slug}))}
+export async function generateMetadata({params}:{params:Promise<{category:string}>}):Promise<Metadata>{const {category}=await params,c=categories.find(c=>c.slug===category&&c.group==="jewellery");return c?{title:c.name,description:`${c.description} Explore sample ZR Gold ${c.name.toLowerCase()} listings.`,alternates:{canonical:`/jewellery/${c.slug}`}}:{}}
+export default async function JewelleryCategory({params}:{params:Promise<{category:string}>}){const {category}=await params,c=categories.find(c=>c.slug===category&&c.group==="jewellery");if(!c)notFound();const related=categories.filter(x=>x.group==="jewellery"&&x.slug!==c.slug).slice(0,4);const actual=["rings","chains","necklaces","bracelets","earrings","bangles","pendants"].includes(c.slug);return <><InnerHero eyebrow="Jewellery collection" title={c.name} description={`${c.description} Review metal, purity, dimensions and availability, then contact ZR Gold with your questions.`} image={c.image}/><section className="section"><div className="container"><Suspense><ShopClient fixedCategory={actual?c.slug:undefined}/></Suspense></div></section><section className="section ivory"><div className="container split"><div><p className="eyebrow">Buying guide</p><h2>Look beyond the silhouette.</h2><p>Consider metal and purity, physical dimensions, weight, construction, finish, sizing and how the piece fits your everyday routine. Demo listings are starting points; confirm the complete specification before an order enquiry.</p><Link href="/contact" className="button dark">Ask a product question</Link></div><FAQAccordion items={faqs.filter(f=>f.category==="Jewellery").slice(0,4)}/></div></section><section className="section"><div className="container"><SectionHeading eyebrow="Related collections" title="Continue exploring jewellery"/><div className="category-grid">{related.map(x=><CategoryCard category={x} key={x.slug}/>)}</div></div></section></>}
